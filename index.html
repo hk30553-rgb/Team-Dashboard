@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Team performance dashboard — Harpreet Virk's team, 2026</title>
+<style>
+  :root{
+    --bg:#f6f7f9; --card:#ffffff; --border:#e4e6ea; --text:#1a1d23; --text-2:#5b6270; --text-3:#8a90a0;
+    --accent:#2a5fb8; --accent-light:#eaf1fc; --green:#1a8f5f; --green-light:#e6f6ee;
+    --red:#c23b3b; --red-light:#fbeaea; --amber:#a86a12; --amber-light:#fbf1e0;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);}
+  header{padding:32px 24px 20px;max-width:1100px;margin:0 auto;}
+  header h1{font-size:24px;font-weight:600;margin:0 0 6px;}
+  header p{color:var(--text-2);margin:0;font-size:14px;}
+  main{max-width:1100px;margin:0 auto;padding:0 24px 60px;}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:24px 0;}
+  .kpi{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:16px;}
+  .kpi .label{font-size:12px;color:var(--text-3);text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px;}
+  .kpi .value{font-size:22px;font-weight:600;}
+  .kpi .value small{font-size:13px;font-weight:400;color:var(--text-2);}
+  .note{background:var(--amber-light);color:var(--amber);border:1px solid #efd9ad;border-radius:8px;padding:10px 14px;font-size:13px;margin-bottom:24px;}
+  .selector{display:flex;align-items:center;gap:10px;margin-bottom:20px;flex-wrap:wrap;}
+  .selector label{font-size:13px;color:var(--text-2);}
+  select{font-size:14px;padding:8px 12px;border-radius:8px;border:1px solid var(--border);background:var(--card);color:var(--text);min-width:200px;}
+  .chart-row{display:grid;grid-template-columns:1.4fr 1fr;gap:16px;margin-bottom:16px;}
+  @media(max-width:760px){.chart-row{grid-template-columns:1fr;}}
+  .panel{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:16px;}
+  .panel h3{font-size:13px;font-weight:600;margin:0 0 12px;color:var(--text-2);}
+  .stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px;}
+  .stat{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px;}
+  .stat .label{font-size:11px;color:var(--text-3);text-transform:uppercase;letter-spacing:.03em;margin-bottom:4px;}
+  .stat .value{font-size:18px;font-weight:600;}
+  @media(max-width:640px){.stat-grid{grid-template-columns:repeat(2,1fr);}}
+  .analysis{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:20px;margin-bottom:24px;}
+  .analysis .row{display:flex;gap:10px;margin-bottom:14px;align-items:flex-start;}
+  .analysis .row:last-child{margin-bottom:0;}
+  .tag{font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;white-space:nowrap;}
+  .tag.strength{background:var(--green-light);color:var(--green);}
+  .tag.weak{background:var(--red-light);color:var(--red);}
+  .tag.focus{background:var(--accent-light);color:var(--accent);}
+  .analysis p{margin:0;font-size:14px;line-height:1.55;color:var(--text-2);}
+  .legend{display:flex;gap:16px;font-size:12px;color:var(--text-2);margin-top:6px;}
+  .legend span{display:flex;align-items:center;gap:5px;}
+  .dot{width:10px;height:10px;border-radius:2px;display:inline-block;}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px;}
+  th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--border);}
+  th{color:var(--text-3);font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.03em;}
+  footer{text-align:center;color:var(--text-3);font-size:12px;padding:20px 0;}
+</style>
+</head>
+<body>
+<header>
+  <h1>Team performance dashboard</h1>
+  <p>Harpreet Virk's team — Jan '26 through Jul '26 (Quarter 1 &amp; Quarter 2, 2026)</p>
+</header>
+<main>
+  <div class="note">July figures are partial — the month is still in progress, not a performance drop.</div>
+
+  <div class="kpis">
+    <div class="kpi"><div class="label">Submittals</div><div class="value">1,026 <small>/ 1,406</small></div></div>
+    <div class="kpi"><div class="label">Submittal achievement</div><div class="value">72.97%</div></div>
+    <div class="kpi"><div class="label">Interview conv. ratio</div><div class="value">23.10%</div></div>
+    <div class="kpi"><div class="label">Hires</div><div class="value">41</div></div>
+    <div class="kpi"><div class="label">GM achievement</div><div class="value">56.86% <small>($370.75K / $652K)</small></div></div>
+  </div>
+
+  <div class="selector">
+    <label for="rec-select">Recruiter</label>
+    <select id="rec-select"></select>
+  </div>
+
+  <div class="stat-grid">
+    <div class="stat"><div class="label">Avg submittal %</div><div class="value" id="stat-sub">-</div></div>
+    <div class="stat"><div class="label">Avg conv. ratio</div><div class="value" id="stat-ratio">-</div></div>
+    <div class="stat"><div class="label">Total hires</div><div class="value" id="stat-hire">-</div></div>
+    <div class="stat"><div class="label">Avg GM %</div><div class="value" id="stat-gm">-</div></div>
+  </div>
+
+  <div class="chart-row">
+    <div class="panel">
+      <h3>Submittals: target vs achieved</h3>
+      <div style="position:relative;width:100%;height:240px;">
+        <canvas id="barChart" role="img" aria-label="Bar chart of monthly submittal target versus achieved for selected recruiter"></canvas>
+      </div>
+      <div class="legend">
+        <span><span class="dot" style="background:#c3c2b7;"></span>Target</span>
+        <span><span class="dot" style="background:#2a5fb8;"></span>Achieved</span>
+      </div>
+    </div>
+    <div class="panel">
+      <h3>Interview conversion ratio by month</h3>
+      <div style="position:relative;width:100%;height:240px;">
+        <canvas id="lineChart" role="img" aria-label="Line chart of monthly interview conversion ratio percent for selected recruiter"></canvas>
+      </div>
+      <div class="legend"><span><span class="dot" style="background:#1a8f5f;"></span>Conversion ratio %</span></div>
+    </div>
+  </div>
+
+  <div class="analysis">
+    <div class="row"><span class="tag strength">Strengths</span><p id="txt-strength"></p></div>
+    <div class="row"><span class="tag weak">Weak points</span><p id="txt-weak"></p></div>
+    <div class="row"><span class="tag focus">Focus areas</span><p id="txt-focus"></p></div>
+  </div>
+
+  <div class="panel">
+    <h3>Monthly detail</h3>
+    <table id="detail-table">
+      <thead><tr><th>Month</th><th>Target</th><th>Achieved</th><th>Sub %</th><th>Conv. ratio</th><th>GM %</th><th>Hires</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+</main>
+<footer>Data covers Jan–Jul 2026, Quarter 1 &amp; Quarter 2 FY2026.</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+const months = ["Jan","Feb","Mar","Apr","May","Jun","Jul"];
+const data = {
+  "Aakanksha Bohra": {target:[25,25,30,30,30,30,30], achieved:[43,38,29,40,30,43,1], ratio:[27.91,21.05,24.14,15.00,26.67,23.26,200.00], gm:[62.39,252.70,199.60,183.34,63.70,63.48,0], hires:[1,2,3,1,1,1,0],
+    strength:"Consistently the top submitter, beating target every month bar July (100-172% in 5 of 7 months) and racking up 9 hires, the most on the team.",
+    weak:"Conversion of those submittals into interview requests is the lowest on the team (15-28%), so a lot of volume isn't converting into client interest.",
+    focus:"Tighten targeting on submittals so a higher share convert to interviews, without losing the volume edge."},
+  "Ankit Soni": {target:[40,40,40,40,40,40,40], achieved:[25,23,18,28,25,22,2], ratio:[12.00,39.13,33.33,25.00,20.00,27.27,0], gm:[47.50,63.34,0,79.40,0,51.30,15.28], hires:[2,1,0,2,0,2,1],
+    strength:"Solid, steady hire output (8 hires over 7 months) and a strong conversion ratio, holding well above team average most months.",
+    weak:"Never hit submittal target in any month (45-70%), the most consistent under-target performer on the team.",
+    focus:"Increase submittal volume toward the 40/month target while protecting the healthy conversion ratio already in place."},
+  "Hardi Barod": {target:[35,35,35,35,35,35,35], achieved:[29,27,23,26,27,26,2], ratio:[6.90,33.33,26.09,38.46,25.93,30.77,100.00], gm:[69.95,0,122.67,125.48,0,0,22.14], hires:[1,0,2,3,0,0,1],
+    strength:"Conversion ratio improved sharply from 7% in January to a consistent 25-38% from February onward, and GM% peaked well above target in March-April (123%, 125%).",
+    weak:"Submittals have drifted below target every month (66-83%), and GM is inconsistent — strong in some months, zero in others.",
+    focus:"Rebuild submittal volume back toward 35/month and work on landing a placement most months instead of feast-or-famine GM."},
+  "Mansi Grover": {target:[30,30,30,30,30,30,30], achieved:[22,25,31,30,25,23,5], ratio:[22.73,40.00,12.90,16.67,28.00,4.35,0], gm:[0,30.03,268.21,0,42.67,0,0], hires:[0,1,2,0,1,0,0],
+    strength:"Best single month on the team for GM% (268% in March) and hit 100%+ submittal target twice (March, April).",
+    weak:"Interview conversion collapsed in June (4.35%, the lowest reading on the team) and three of six full months produced zero hires.",
+    focus:"Diagnose what changed in June's targeting, and work on converting the strong submittal volume into hires more consistently."},
+  "Pranav Rakhra": {target:[35,35,35,35,35,35,35], achieved:[27,25,26,24,23,21,4], ratio:[7.41,24.00,26.92,16.67,26.09,19.05,0], gm:[0,32.40,0,211.44,167.16,73.50,0], hires:[0,1,0,3,2,2,0],
+    strength:"Strongest GM generator on the team pound-for-pound — April to June averaged over 150% GM achievement despite modest submittal volume, with 7 hires in that span.",
+    weak:"Submittal volume has never reached target (60-77%) and has been on a slow downward drift since January.",
+    focus:"Lift submittal volume back up while protecting the excellent placement quality that's driving the strong GM numbers."},
+  "Aarushi S": {target:[6,15,15,20,25,25,null], achieved:[3,3,16,16,16,2,null], ratio:[33.33,0,6.25,18.75,31.25,0,null], gm:[0,0,0,0,0,0,null], hires:[0,0,0,0,0,0,null],
+    strength:"Delivered the biggest single relative overshoot on the team in March (107% of a ramped-up target) while still new to the desk.",
+    weak:"Zero hires across all six months tracked, and both submittals and conversion ratio swing wildly month to month (8% to 107%).",
+    focus:"Build consistency month over month, and shift attention from submittal volume to closing candidates through to hire."},
+  "Aryan Shah": {target:[null,0,30,30,15,20,25], achieved:[null,0,23,24,18,32,2], ratio:[null,0,8.70,37.50,33.33,25.00,50.00], gm:[null,0,0,0,189.54,181.55,0], hires:[null,0,0,0,2,2,0],
+    strength:"Fastest ramp on the team — by May and June was beating target (120%, 160%) with strong conversion ratios (25-37%) and the best GM% readings on the team outside Mansi's March spike.",
+    weak:"Very new (joined late January), so the sample is short, and target-setting has been inconsistent month to month.",
+    focus:"Keep the current trajectory going and use this recruiter's approach to interview conversion as a model for slower-converting teammates."},
+  "Harpreet Virk": {target:[0,0,0,0,0,0,0], achieved:[7,5,2,4,6,9,0], ratio:[14.29,20.00,0,25.00,0,33.33,0], gm:[0,0,0,0,0,0,0], hires:[0,1,0,0,0,0,0],
+    strength:"As team manager, still personally contributes submittals most months (2-9) on top of running the desk.",
+    weak:"No formal target set, so output is opportunistic rather than a core focus area.",
+    focus:"Keep personal recruiting light-touch and prioritize coaching the team's conversion and volume gaps identified above."}
+};
+const names = Object.keys(data);
+const sel = document.getElementById('rec-select');
+names.forEach(n => { const o = document.createElement('option'); o.value = n; o.textContent = n; sel.appendChild(o); });
+
+let barChart, lineChart;
+function avg(arr){ const v = arr.filter(x => x !== null && !isNaN(x)); return v.length ? v.reduce((a,b)=>a+b,0)/v.length : 0; }
+function sum(arr){ return arr.filter(x=>x!==null).reduce((a,b)=>a+b,0); }
+function fmtPct(v){ return (Math.round(v*10)/10) + '%'; }
+
+function render(name){
+  const d = data[name];
+  const validIdx = d.achieved.map((v,i)=>v!==null?i:-1).filter(i=>i>=0);
+  const mLabels = validIdx.map(i=>months[i]);
+  const target = validIdx.map(i=>d.target[i]);
+  const achieved = validIdx.map(i=>d.achieved[i]);
+  const ratio = validIdx.map(i=>d.ratio[i]);
+  const gmVals = validIdx.map(i=>d.gm[i]).filter(v=>v!==null);
+  const subPct = target.map((t,i)=> t>0 ? Math.round((achieved[i]/t)*100) : null).filter(v=>v!==null);
+
+  document.getElementById('stat-sub').textContent = subPct.length ? fmtPct(avg(subPct)) : 'n/a';
+  document.getElementById('stat-ratio').textContent = fmtPct(avg(ratio.filter(r=>r<=100)));
+  document.getElementById('stat-hire').textContent = sum(d.hires.filter(h=>h!==null));
+  document.getElementById('stat-gm').textContent = gmVals.length ? fmtPct(avg(gmVals)) : '0%';
+  document.getElementById('txt-strength').textContent = d.strength;
+  document.getElementById('txt-weak').textContent = d.weak;
+  document.getElementById('txt-focus').textContent = d.focus;
+
+  const tbody = document.querySelector('#detail-table tbody');
+  tbody.innerHTML = '';
+  validIdx.forEach(i => {
+    const tr = document.createElement('tr');
+    const subPctCell = d.target[i] > 0 ? Math.round((d.achieved[i]/d.target[i])*100)+'%' : 'n/a';
+    tr.innerHTML = `<td>${months[i]} '26</td><td>${d.target[i]}</td><td>${d.achieved[i]}</td><td>${subPctCell}</td><td>${fmtPct(d.ratio[i])}</td><td>${fmtPct(d.gm[i])}</td><td>${d.hires[i]}</td>`;
+    tbody.appendChild(tr);
+  });
+
+  if (barChart) barChart.destroy();
+  if (lineChart) lineChart.destroy();
+
+  barChart = new Chart(document.getElementById('barChart'), {
+    type: 'bar',
+    data: { labels: mLabels, datasets: [
+      { label: 'Target', data: target, backgroundColor: '#c3c2b7', borderRadius: 4 },
+      { label: 'Achieved', data: achieved, backgroundColor: '#2a5fb8', borderRadius: 4 }
+    ]},
+    options: { responsive:true, maintainAspectRatio:false,
+      scales: { x: { grid: { display:false } }, y: { beginAtZero:true, grid: { color:'#eef0f3' } } },
+      plugins: { legend: { display:false } } }
+  });
+
+  lineChart = new Chart(document.getElementById('lineChart'), {
+    type: 'line',
+    data: { labels: mLabels, datasets: [
+      { label: 'Conversion ratio %', data: ratio.map(r=>Math.round(r*10)/10), borderColor:'#1a8f5f', backgroundColor:'rgba(26,143,95,0.1)', fill:true, tension:0.3, pointRadius:4, pointBackgroundColor:'#1a8f5f' }
+    ]},
+    options: { responsive:true, maintainAspectRatio:false,
+      scales: { x: { grid: { display:false } }, y: { beginAtZero:true, grid: { color:'#eef0f3' } } },
+      plugins: { legend: { display:false } } }
+  });
+}
+
+sel.value = "Aakanksha Bohra";
+render(sel.value);
+sel.addEventListener('change', () => render(sel.value));
+</script>
+</body>
+</html>
